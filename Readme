@@ -5,14 +5,11 @@ database
 
 sa accoutns ito ang pansamantala admin acc:
 username: arnel
-password : arnel
+password : admin123
 
 ito sa cashier:
-username: Doxgiane
-username: Doxbene
+username: ronald
 password: cashier123
-kapag credit ang binabayad sa cashier part nawawala ang mga adress
-
 
 
 
