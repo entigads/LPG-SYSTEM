@@ -209,8 +209,8 @@ def best_selling_products(parent, limit=3):
 
         if not rows:
             empty_label = ctk.CTkLabel(parent, text="No sales data available",
-                                      text_color=SUBTEXT,
-                                      font=ctk.CTkFont("Arial", 11))
+                                        text_color=SUBTEXT,
+                                        font=ctk.CTkFont("Arial", 11))
             empty_label.pack(padx=14, pady=20)
             return
 
@@ -251,8 +251,8 @@ def best_selling_products(parent, limit=3):
     except Exception as e:
         print(f"Error fetching best selling products: {e}")
         error_label = ctk.CTkLabel(parent, text=f"Error loading data: {str(e)}",
-                                   text_color=RED,
-                                   font=ctk.CTkFont("Arial", 11))
+                                    text_color=RED,
+                                    font=ctk.CTkFont("Arial", 11))
         error_label.pack(padx=14, pady=14)
 
 def show_transactions_log(parent, limit=15):
@@ -279,8 +279,8 @@ def show_transactions_log(parent, limit=15):
 
         if not rows:
             empty_label = ctk.CTkLabel(parent, text="No transactions yet",
-                                      text_color=SUBTEXT,
-                                      font=ctk.CTkFont("Arial", 11))
+                                        text_color=SUBTEXT,
+                                        font=ctk.CTkFont("Arial", 11))
             empty_label.pack(padx=14, pady=20)
             return
 
@@ -336,8 +336,8 @@ def show_transactions_log(parent, limit=15):
     except Exception as e:
         print(f"Error fetching transactions log: {e}")
         error_label = ctk.CTkLabel(parent, text=f"Error loading data: {str(e)}",
-                                   text_color=RED,
-                                   font=ctk.CTkFont("Arial", 11))
+                                    text_color=RED,
+                                    font=ctk.CTkFont("Arial", 11))
         error_label.pack(padx=14, pady=14)
 
 # ── Mini Action Card Component ────────────────────────────
@@ -657,15 +657,15 @@ class DashboardScreen(ctk.CTkFrame):
     def _create_reserved_space(self, parent):
         """Create best selling products analytics table."""
         ctk.CTkLabel(parent, text="Additional Analytics - Best Selling Products", text_color=TEXT,
-                     font=ctk.CTkFont("Arial", 12, "bold"),
-                     anchor="w").pack(fill="x", pady=(20, 12))
+                        font=ctk.CTkFont("Arial", 12, "bold"),
+                        anchor="w").pack(fill="x", pady=(20, 12))
 
         best_selling_products(parent, limit=15)
 
         # Transactions Log Section
         ctk.CTkLabel(parent, text="Transactions Log", text_color=TEXT,
-                     font=ctk.CTkFont("Arial", 12, "bold"),
-                     anchor="w").pack(fill="x", pady=(20, 12))
+                        font=ctk.CTkFont("Arial", 12, "bold"),
+                        anchor="w").pack(fill="x", pady=(20, 12))
 
         show_transactions_log(parent, limit=15)
 

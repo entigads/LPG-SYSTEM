@@ -33,9 +33,9 @@ def get_customers_with_outstanding_credit():
             FROM customers c
             INNER JOIN sales s ON c.customer_id = s.customer_id
             WHERE s.payment_method = 'CREDIT'
-              AND s.status != 'PAID'
-              AND c.is_deleted = FALSE
-              AND c.current_balance > 0
+                AND s.status != 'PAID'
+                AND c.is_deleted = FALSE
+                AND c.current_balance > 0
             GROUP BY c.customer_id, c.name, c.current_balance
             ORDER BY c.customer_id
         """)
@@ -53,14 +53,14 @@ def get_customers_eligible_for_interest():
     try:
         cursor.execute("""
             SELECT DISTINCT c.customer_id, c.name, c.current_balance, MIN(s.sale_date) as first_credit_date,
-                   DATEDIFF(NOW(), MIN(s.sale_date)) as days_outstanding
+                    DATEDIFF(NOW(), MIN(s.sale_date)) as days_outstanding
             FROM customers c
             INNER JOIN sales s ON c.customer_id = s.customer_id
             WHERE s.payment_method = 'CREDIT'
-              AND s.status != 'PAID'
-              AND c.is_deleted = FALSE
-              AND c.current_balance > 0
-              AND DATEDIFF(NOW(), MIN(s.sale_date)) >= 30
+                AND s.status != 'PAID'
+                AND c.is_deleted = FALSE
+                AND c.current_balance > 0
+                AND DATEDIFF(NOW(), MIN(s.sale_date)) >= 30
             GROUP BY c.customer_id, c.name, c.current_balance
             ORDER BY days_outstanding DESC
         """)
